@@ -1,5 +1,6 @@
 #pragma once
 #include <Arduino.h>
+#include <cstdio>
 #include <memory>
 #include <ratio>
 
@@ -150,3 +151,6 @@ const uint16_t square[] PROGMEM = {
   0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
   0x0000, 0x0000, 0x0000, 0x0000
 };
+
+const uint16_t* const icons[] PROGMEM = { pen, eraser, square, arrow};
+const size_t icons_len = sizeof(icons) / sizeof(icons[0]);
