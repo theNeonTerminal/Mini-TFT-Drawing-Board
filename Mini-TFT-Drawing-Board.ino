@@ -72,6 +72,9 @@ void loop() {
     thickness = 5;
     current = "pen";
     xp = x, yp = y;
+  } else if (current != nullptr && strcmp(current, "cursor") == 0){
+    tft.fillRect(0, buttonH+1, screenW, screenH-buttonH-1, TFT_WHITE);
+    current = "pen";
   }
 }
 
@@ -89,10 +92,9 @@ void drawAction() {
       colorButtons[i]->initButtonUL(popupX + 5 + (i % 4) * 22, popupY + 5 + (i / 4) * 22, buttonW, buttonH, TFT_BLACK, colorValues[i], TFT_BLACK, "", 0);
       colorButtons[i]->drawSmoothButton(false, 1, TFT_WHITE);
     }
-    s1.drawSlider(80, 70, param);
-    s1.setSliderPosition(4);
-    tft.fillRect(80, 70, popUpW-10, 5, TFT_YELLOW);
-    tft.fillRect(80, 85, popUpW-10, 5, TFT_YELLOW);
+    s1.drawSlider(90, 70, param);
+    tft.fillRect(90, 70, popUpW-10, 5, TFT_YELLOW);
+    tft.fillRect(90, 85, popUpW-10, 5, TFT_YELLOW);
   } else {
     int centerX = btnX[0] + (buttonW / 2);
     tft.pushRect(centerX - (popUpW / 2), btnY + buttonH + 1, popUpW, popUpH, buffer);
@@ -101,18 +103,7 @@ void drawAction() {
 }
 void eraseAction() {current = "eraser";}
 void selectAction() {current = "cursor";}
-void lineAction() {
-  if (states[3]) {
-    int centerX = btnX[3] + (buttonW / 2);
-    tft.fillRect(centerX - (popUpW / 2), btnY + buttonH + 1, popUpW, popUpH, TFT_MAGENTA);
-  } else {
-    int centerX = btnX[3] + (buttonW / 2);
-    tft.fillRect(centerX - (popUpW / 2), btnY + buttonH + 1, popUpW, popUpH, TFT_WHITE);
-  }
-  current = "line";
-  states[3] = !states[3];
-}
-void (*actions[])() = {drawAction, eraseAction, selectAction, lineAction};
+void (*actions[])() = {drawAction, eraseAction, selectAction};
 void initButtons() {
   int count = (icons_len < NUM_BUTTONS) ? icons_len : NUM_BUTTONS;
   int x = (screenW - ((buttonW + 2) * count)) / 2;
@@ -194,7 +185,6 @@ void touch_calibrate(){
   }
 }
 void initSlider() {
-
   param.slotWidth = 9;
   param.slotLength = popUpW-10;
   param.slotColor = TFT_BLUE;
@@ -212,5 +202,4 @@ void initSlider() {
   param.sliderRB = 15;
   param.startPosition = 4;
   param.sliderDelay = 0;
-
 }

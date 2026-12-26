@@ -16,9 +16,8 @@ TFT_eSPI tft = TFT_eSPI();
 
 ButtonWidget draw   = ButtonWidget(&tft);
 ButtonWidget erase  = ButtonWidget(&tft);
-ButtonWidget line   = ButtonWidget(&tft);
 ButtonWidget cursor = ButtonWidget(&tft);
-ButtonWidget* btn[] = {&draw, &erase, &line, &cursor};
+ButtonWidget* btn[] = {&draw, &erase, &cursor};
 constexpr int NUM_BUTTONS = sizeof(btn) / sizeof(btn[0]);
 
 ButtonWidget red = ButtonWidget(&tft);
